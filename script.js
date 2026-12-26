@@ -934,14 +934,6 @@ function YouTubeMessage(data) {
 		usernameDiv.style.color = "#f70000";	// YouTube users do not have colors, so just set it to red
 	}
 
-	if (showMessage) {
-		messageDiv.innerText = data.message;
-	}
-
-	// Set furry mode
-	if (furryMode)
-		messageDiv.innerText = TranslateToFurry(data.message);
-
 	// Remove the line break
 	if (inlineChat) {
 		instance.querySelector("#colon-separator").style.display = `inline`;
@@ -991,11 +983,14 @@ function YouTubeMessage(data) {
 		badgeListDiv.appendChild(badge);
 	}
 
-	// Render emotes
-	for (i in data.emotes) {
-		const emoteElement = `<img src="${data.emotes[i].imageUrl}" class="emote"/>`;
-		// messageDiv.innerHTML = messageDiv.innerHTML.replace(new RegExp(`\\b${data.emotes[i].name}\\b`), emoteElement);
-		messageDiv.innerHTML = messageDiv.innerHTML.replace(data.emotes[i].name, emoteElement);
+	// Render message text and emotes
+	if (showMessage) {
+		messageDiv.innerText = furryMode ? TranslateToFurry(data.message) : data.message;
+
+		for (const i in data.emotes) {
+			const emoteElement = `<img src="${data.emotes[i].imageUrl}" class="emote"/>`;
+			messageDiv.innerHTML = messageDiv.innerHTML.replace(data.emotes[i].name, emoteElement);
+		}
 	}
 
 	// Render avatars
