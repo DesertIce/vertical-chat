@@ -369,10 +369,10 @@ async function TwitchChatMessage(data) {
 
 	// Set pronouns and flag
 	const [pronouns] = await Promise.all([
-		user ? BetterPronounsJS.GetPronouns(username, client) : Promise.resolve(),
+		user && showPronouns ? BetterPronounsJS.GetPronouns(username, client) : Promise.resolve(),
 		user ? TwitchFlagsIntegration.RenderFlag(flagDiv, user.id, showFlags) : Promise.resolve(),
 	]);
-	if (pronouns && showPronouns) {
+	if (pronouns) {
 		pronounsDiv.classList.add("pronouns");
 		pronounsDiv.innerText = pronouns;
 	}
